@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# local data only (leading slash keeps src/pharmasignal/data tracked)
+/data/*
+!/data/SOURCES.md
+
+*.log
+mlruns/
+mlflow.db
+
