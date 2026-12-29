@@ -3,6 +3,7 @@
 Current lesson: 2 | Status: done
 Last commit: <hash> — <message>
 Done:
+- Repository: https://github.com/abolfazlmohammadiseif/pharmasignal
 - Lesson 1: repo skeleton, problem statement, ADR 0001, first PR, clean-clone check, lockfile and conflict exercises, interview recording
 - Lesson 2: core/config.py, core/errors.py, core/logging.py, data/schemas.py, unit tests, mypy clean, interview recording
 Pending: start lesson 3 (tests, code quality, CI)
