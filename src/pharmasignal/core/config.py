@@ -7,6 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from pharmasignal.core.errors import ConfigurationError
 
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -36,6 +37,7 @@ class Settings(BaseSettings):
             raise ValueError(f"missing for azure_openai: {', '.join(missing)}")
         return self
 
+
 def load_settings() -> Settings:
     """Load settings, raising an error that never echoes input values."""
     try:
@@ -46,4 +48,3 @@ def load_settings() -> Settings:
             for error in exc.errors(include_input=False, include_url=False)
         )
         raise ConfigurationError(f"Invalid configuration: {problems}") from None
-    

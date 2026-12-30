@@ -9,6 +9,7 @@ from pharmasignal.core.logging import configure_logging, correlation_context
 
 logger = logging.getLogger("pharmasignal")
 
+
 def run() -> int:
     try:
         settings = load_settings()
@@ -27,6 +28,7 @@ def run() -> int:
             },
         )
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(run())
