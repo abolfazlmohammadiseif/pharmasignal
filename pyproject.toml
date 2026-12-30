@@ -22,10 +22,42 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "mypy>=2.5.0",
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
 ]
+
 [tool.mypy]
 python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 files = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PTH", "RUF", "ASYNC", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "B010"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]
+markers = [
+    "integration: needs external services",
+    "eval: model quality evaluation (slow, may cost money)",
+]
+
+[tool.coverage.run]
+source = ["pharmasignal"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
+
