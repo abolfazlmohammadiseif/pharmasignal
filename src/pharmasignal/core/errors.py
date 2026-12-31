@@ -22,3 +22,11 @@ class ExternalServiceError(PharmaSignalError):
         super().__init__(f"{service}: {message}")
         self.service = service
         self.retryable = retryable
+
+
+class NotFoundError(PharmaSignalError):
+    code = "not_found"
+
+
+class ConflictError(PharmaSignalError):
+    code = "conflict"
