@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
     azure_openai_endpoint: str | None = None
     azure_openai_api_key: SecretStr | None = None
+    database_url: SecretStr | None = None
 
     @model_validator(mode="after")
     def check_provider_settings(self) -> Self:

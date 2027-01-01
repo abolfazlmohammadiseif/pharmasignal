@@ -4,9 +4,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from pharmasignal.api.main import create_app
-from pharmasignal.api.repository import InMemoryDocumentRepository
 from pharmasignal.core.config import Settings
 from pharmasignal.core.errors import ExternalServiceError
+from pharmasignal.data.repository import InMemoryDocumentRepository
 from pharmasignal.data.schemas import Document
 
 BODY = {"source": "manual", "text": "Patient developed a rash."}
@@ -129,4 +129,9 @@ def test_unexpected_error_is_500_without_details() -> None:
 def test_openapi_documents_all_routes(client: TestClient) -> None:
     paths = client.get("/openapi.json").json()["paths"]
 
-    assert set(paths) == {"/v1/health", "/v1/documents", "/v1/documents/{document_id}"}
+    assert set(paths) == {
+        "/v1/health",
+        "/v1/health/ready",
+        "/v1/documents",
+        "/v1/documents/{document_id}",
+    }

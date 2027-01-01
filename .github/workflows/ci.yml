@@ -30,4 +30,37 @@ jobs:
       - run: uv run ruff format --check src tests
       - run: uv run mypy
       - run: uv run pytest --cov
-      
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: pgvector/pgvector:pg18-trixie
+        env:
+          POSTGRES_USER: pharma
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: pharmasignal_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U pharma -d pharmasignal_test"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://pharma:ci-only-password@127.0.0.1:5432/pharmasignal_test
+      TEST_DATABASE_URL: postgresql+psycopg://pharma:ci-only-password@127.0.0.1:5432/pharmasignal_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run alembic upgrade head
+      - run: uv run alembic check
+      - run: uv run pytest -m integration
+      - run: docker build -t pharmasignal-api:ci .
+      - name: Image must not run as root
+        run: test "$(docker run --rm pharmasignal-api:ci id -u)" != "0"      

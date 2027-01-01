@@ -1,0 +1,9 @@
+# allowlist: everything is excluded unless listed
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!migrations
+!alembic.ini
+**/__pycache__
