@@ -3,23 +3,16 @@ from datetime import UTC, datetime
 from typing import Annotated, Any
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, Header, Query, Request, Response
+from fastapi import APIRouter, Header, Query, Response
 
+from pharmasignal.api.dependencies import Repository
 from pharmasignal.api.models import DocumentIn, DocumentOut, DocumentPage
 from pharmasignal.api.problems import problem_responses
-from pharmasignal.api.repository import DocumentRepository
 from pharmasignal.core.errors import NotFoundError
 from pharmasignal.data.schemas import Document
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
-
-def get_repository(request: Request) -> DocumentRepository:
-    repository: DocumentRepository = request.app.state.repository
-    return repository
-
-
-Repository = Annotated[DocumentRepository, Depends(get_repository)]
 
 CREATE_RESPONSES: dict[int | str, dict[str, Any]] = {
     200: {"model": DocumentOut, "description": "Replay of an earlier request"},

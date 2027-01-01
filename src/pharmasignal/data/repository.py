@@ -1,4 +1,4 @@
-"""Document storage boundary. Lesson 5 adds a PostgreSQL implementation."""
+"""Document storage boundary."""
 
 from typing import Protocol
 
@@ -14,6 +14,8 @@ class DocumentRepository(Protocol):
     async def get(self, document_id: str) -> Document | None: ...
 
     async def page(self, limit: int, offset: int) -> tuple[list[Document], int]: ...
+
+    async def ping(self) -> None: ...
 
 
 class InMemoryDocumentRepository:
@@ -42,3 +44,6 @@ class InMemoryDocumentRepository:
     async def page(self, limit: int, offset: int) -> tuple[list[Document], int]:
         items = list(self._documents.values())
         return items[offset : offset + limit], len(items)
+
+    async def ping(self) -> None:
+        return None
