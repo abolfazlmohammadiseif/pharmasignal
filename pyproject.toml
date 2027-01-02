@@ -9,7 +9,10 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.20.1",
+    "defusedxml>=0.7.1",
     "fastapi>=0.170.8",
+    "httpx2>=2.18.4",
+    "polars>=2.2.0",
     "psycopg[binary]>=3.3.11",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
@@ -26,12 +29,12 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.18.4",
     "mypy>=2.5.0",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
+    "types-defusedxml>=0.7.0.20261226",
 ]
 
 [tool.mypy]
