@@ -21,3 +21,4 @@ dist/
 mlruns/
 mlflow.db
 
+tests/fixtures/recorded/pubmed*

@@ -24,6 +24,9 @@ class Settings(BaseSettings):
     azure_openai_endpoint: str | None = None
     azure_openai_api_key: SecretStr | None = None
     database_url: SecretStr | None = None
+    openfda_api_key: SecretStr | None = None
+    ncbi_api_key: SecretStr | None = None
+    ncbi_email: str | None = None
 
     @model_validator(mode="after")
     def check_provider_settings(self) -> Self:
